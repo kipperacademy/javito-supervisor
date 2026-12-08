@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "codificar-com-subagentes": {
+      "commit": "894c29b1492e2fa9ee9b6ceded3942a41f425661",
+      "computedHash": "5e27dfdefbd7212150a426483ec3bd09e1291ac46baa25f9d6fad964869b20ac",
+      "skillPath": "codificar-com-subagentes/SKILL.md",
+      "source": "kipperacademy/skillpper",
+      "sourceType": "github"
+    },
+    "construir-com-spec": {
+      "commit": "894c29b1492e2fa9ee9b6ceded3942a41f425661",
+      "computedHash": "0297558b36341153499e8213d90abfe24f03a1bc29f19c76cc4eb4f31455a695",
+      "skillPath": "construir-com-spec/SKILL.md",
+      "source": "kipperacademy/skillpper",
+      "sourceType": "github"
+    },
+    "criar-spec": {
+      "commit": "894c29b1492e2fa9ee9b6ceded3942a41f425661",
+      "computedHash": "90b76fcddccd9e02e42d711bd7b0e9a4ad39592e6cddc28a31ba5f57e9a0f921",
+      "skillPath": "criar-spec/SKILL.md",
+      "source": "kipperacademy/skillpper",
+      "sourceType": "github"
+    },
+    "explique-melhor": {
+      "commit": "894c29b1492e2fa9ee9b6ceded3942a41f425661",
+      "computedHash": "46df330f954a0262200b055c9cfb4d8d38262861fb53851e6ca8730c64779e8c",
+      "skillPath": "explique-melhor/SKILL.md",
+      "source": "kipperacademy/skillpper",
+      "sourceType": "github"
+    },
+    "planejamento": {
+      "commit": "894c29b1492e2fa9ee9b6ceded3942a41f425661",
+      "computedHash": "bbd8f887bd90db5723ecb38235048400ad6368df00c9f4a979f0eb79d2754766",
+      "skillPath": "planejamento/SKILL.md",
+      "source": "kipperacademy/skillpper",
+      "sourceType": "github"
+    },
+    "revisao": {
+      "commit": "894c29b1492e2fa9ee9b6ceded3942a41f425661",
+      "computedHash": "d00005feacb2242a28a2279bd74fac404b2d7f76ca26b375d28a0ee48581c9fa",
+      "skillPath": "revisao/SKILL.md",
+      "source": "kipperacademy/skillpper",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
