@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2cc80">
+  <title>JavitoSupervisor — Quadro individual</title>
+  <link rel="icon" href="./assets/javito.webp">
+  <link rel="stylesheet" href="./board.css">
+  <script type="module" src="./board.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol>
+      <symbol id="Backlog" viewBox="0 0 24 24"><path d="M4 6h16 M4 12h13 M4 18h9"/></symbol>
+      <symbol id="Doing" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+      <symbol id="Review" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></symbol>
+      <symbol id="Done" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="calendar" viewBox="0 0 24 24"><path d="M4 5h16v15H4z M4 10h16 M8 3v4 M16 3v4"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <h1><img src="./assets/javito.webp" alt="" width="44" height="44">JavitoSupervisor</h1>
+    <button type="button" class="primary" id="new-card"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Novo cartão</button>
+  </header>
+  <main id="board" aria-label="Quadro individual de tarefas"></main>
+  <p class="sr-only" id="instructions">Abra o cartão para editar. Arraste para mover ou reordenar. Com o cartão em foco, use Alt e as setas para mudar a etapa ou a posição.</p>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <dialog aria-labelledby="editor-title">
+    <form id="editor">
+      <h2 id="editor-title">Novo cartão</h2>
+      <label for="title">Título</label>
+      <input id="title" name="title" required autofocus>
+      <label for="description">Descrição <small>(opcional)</small></label>
+      <textarea id="description" name="description" rows="4"></textarea>
+      <label for="due">Prazo <small>(opcional)</small></label>
+      <input type="date" id="due" name="due">
+      <p id="form-error" role="alert"></p>
+      <footer>
+        <button type="button" id="cancel">Cancelar</button>
+        <button type="submit" class="primary">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>
