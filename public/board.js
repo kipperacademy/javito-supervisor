@@ -1,4 +1,5 @@
 import { stages, storageKey, emptyBoard, loadBoard, updateBoard, refusal } from './board-state.js';
+import { newRun, runLabel, watchRuns } from './coder-runs.js';
 import { enableCardDrag } from './card-drag.js';
 
 const board = document.querySelector('#board');
@@ -12,6 +13,12 @@ let editing;
 let noticeTimer;
 let state;
 const cancelDrag = enableCardDrag(board, moveCard);
+const watch = watchRuns(async (id, runId, result) => {
+  await commit(latest => {
+    const current = stages.flatMap(stage => latest[stage]).find(card => card.id === id);
+    if (current?.run?.runId === runId && current.run.status !== 'completed') current.run = { runId, ...result };
+  });
+});
 
 function announce(text, persistent = false) {
   clearTimeout(noticeTimer);
@@ -59,10 +66,12 @@ function cardButton(card, stage) {
     date.append(icon(stage === 'Done' ? 'Done' : 'calendar'), `${day} ${months[Number(month) - 1]}`);
     button.append(date);
   }
+  if (card.run) button.append(element('small', 'coder-status', runLabel(card.run)));
   return button;
 }
 
 function render() {
+  const focused = document.activeElement?.dataset.id;
   cancelDrag();
   board.replaceChildren(...stages.map(stage => {
     const lane = element('section', 'lane');
@@ -80,6 +89,8 @@ function render() {
     lane.append(column);
     return lane;
   }));
+  if (focused) board.querySelector(`[data-id="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+  watch(state);
 }
 
 async function commit(change) {
@@ -107,6 +118,13 @@ function focusCard(id) {
 function openEditor(stage = 'Backlog', id = null) {
   const card = state[stage].find(item => item.id === id);
   editing = { stage, card };
+  form.querySelector('#retry')?.remove();
+  if (stage === 'Doing' && card?.run?.status === 'failed') {
+    const retry = element('button', 'primary', 'Tentar novamente');
+    retry.id = 'retry';
+    retry.type = 'submit';
+    form.querySelector('footer').prepend(retry);
+  }
   document.querySelector('#editor-title').textContent = card ? 'Editar cartão' : 'Novo cartão';
   title.value = card?.title ?? '';
   description.value = card?.description ?? '';
@@ -133,9 +151,10 @@ form.addEventListener('submit', async event => {
     title.reportValidity();
     return;
   }
-  const submit = form.querySelector('[type="submit"]');
-  if (submit.disabled) return;
-  submit.disabled = true;
+  const submits = [...form.querySelectorAll('[type="submit"]')];
+  if (submits.some(button => button.disabled)) return;
+  for (const button of submits) button.disabled = true;
+  const retry = event.submitter?.id === 'retry';
   const editor = editing;
   const original = editor.card;
   const fields = { title: title.value.trim(), description: description.value, due: due.value };
@@ -152,9 +171,16 @@ form.addEventListener('submit', async event => {
     if (!current || current.title !== original.title || current.description !== original.description || current.due !== original.due) {
       return 'O cartão foi alterado ou movido. Cancele e reabra o cartão para editar a versão atual.';
     }
-    cards[index] = { id, ...fields };
+    if (retry && current.run?.status !== 'failed') return 'O estado do agente mudou. Reabra o cartão.';
+    cards[index] = { ...current, ...fields };
+    if (retry) {
+      const old = current.run;
+      cards[index].run = old.unconfirmed && old.title === fields.title && old.description === fields.description
+        ? { runId: old.runId, status: 'running', title: fields.title, description: fields.description }
+        : newRun(cards[index]);
+    }
   });
-  submit.disabled = false;
+  for (const button of submits) button.disabled = false;
   if (saved && dialog.open && editing === editor) {
     dialog.close();
     focusCard(id);
@@ -177,6 +203,7 @@ async function moveCard(id, from, to, beforeId) {
     }
     const [card] = latest[from].splice(sourceIndex, 1);
     const index = beforeId === null ? destination.length : destination.findIndex(item => item.id === beforeId);
+    if (to === 'Doing' && from !== to) card.run = newRun(card);
     destination.splice(index, 0, card);
   });
   if (saved) {

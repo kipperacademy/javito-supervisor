@@ -4,10 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 8000 --bind 127.0.0.1 --directory public",
+    "start": "node server/start.js",
     "test": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"
+  },
+  "dependencies": {
+    "@openai/agents": "^0.23.2",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
   }
 }
